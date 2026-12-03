@@ -152,7 +152,7 @@ namespace LocalMapLookShader {
         std::map<VariantKey, ComPtr<ID3D11PixelShader>> g_variants;
         ID3D11PixelShader*                               g_vanillaShader = nullptr;
 
-        bool LookLog() { return Settings::GetSingleton()->verboseLog; }
+        bool LookLog() { return Settings::GetSingleton()->debugLogging; }
 
         bool IsOurShader(const void* a_shader) {
             for (const auto& [key, variant] : g_variants)

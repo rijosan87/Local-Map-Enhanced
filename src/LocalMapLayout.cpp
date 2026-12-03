@@ -52,7 +52,7 @@ namespace LocalMapLayout {
         std::unique_ptr<PLH::x64Detour> g_edgeDetour;
         std::uint64_t g_edgeTrampoline = 0;
 
-        bool VerboseLog() { return Settings::GetSingleton()->verboseLog; }
+        bool DebugLog() { return Settings::GetSingleton()->debugLogging; }
 
         bool LayoutEnabled() {
             return Settings::GetSingleton()->localMapFullScreen;
@@ -162,7 +162,7 @@ namespace LocalMapLayout {
             clip.Invoke("InitMap", nullptr, nullptr, 0);
             g_appliedTo = menu.get();
 
-            if (VerboseLog()) {
+            if (DebugLog()) {
                 SKSE::log::info("LocalMapLayout: full screen {:.0f}x{:.0f} at ({:.0f},{:.0f}) found: {}",
                                 newW, newH, vis.left, vis.top, found);
             }

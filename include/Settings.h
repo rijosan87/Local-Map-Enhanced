@@ -11,7 +11,7 @@ public:
     void Save();
     void ApplyLookFilter(std::int32_t a_filter);
 
-    bool         verboseLog = false;
+    bool         debugLogging = false;
     bool         localMapFullScreen = true;
     bool         lookHDImage = true;
     bool         lookColor = true;

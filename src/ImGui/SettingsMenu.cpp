@@ -41,7 +41,7 @@ namespace SettingsMenu {
             ImGuiMCP::EndDisabled();
 
             ImGuiMCP::Separator();
-            ImGuiMCP::Checkbox("Verbose Log", &settings->verboseLog);
+            ImGuiMCP::Checkbox("Debug Logging", &settings->debugLogging);
 
             if (ImGuiMCP::Button("Save Settings", ImGuiMCP::ImVec2(-1.0f, 0.0f))) {
                 settings->Save();

@@ -26,7 +26,7 @@ void Settings::Load() {
         return;
     }
 
-    verboseLog = ini.GetLongValue("General", "VerboseLog", verboseLog ? 1L : 0L) != 0;
+    debugLogging = ini.GetLongValue("General", "DebugLogging", debugLogging ? 1L : 0L) != 0;
 
     localMapFullScreen = ini.GetLongValue("LocalMap", "FullScreen", localMapFullScreen ? 1L : 0L) != 0;
     lookHDImage = ini.GetLongValue("LocalMap", "HDImage", lookHDImage ? 1L : 0L) != 0;
@@ -61,7 +61,7 @@ void Settings::Save() {
         ini.LoadFile(path.c_str());
     }
 
-    ini.SetLongValue("General", "VerboseLog", verboseLog ? 1L : 0L);
+    ini.SetLongValue("General", "DebugLogging", debugLogging ? 1L : 0L);
 
     ini.SetLongValue("LocalMap", "FullScreen", localMapFullScreen ? 1L : 0L);
     ini.SetLongValue("LocalMap", "HDImage", lookHDImage ? 1L : 0L);
