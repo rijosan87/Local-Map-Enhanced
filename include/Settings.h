@@ -1,0 +1,30 @@
+#pragma once
+
+#include <cstdint>
+#include <filesystem>
+
+class Settings {
+public:
+    static Settings* GetSingleton();
+
+    void Load();
+    void Save();
+    void ApplyLookFilter(std::int32_t a_filter);
+
+    bool         verboseLog = false;
+    bool         localMapFullScreen = true;
+    bool         lookHDImage = true;
+    bool         lookColor = true;
+    std::int32_t lookFilter = 0;  // 0 Color, 1 Natural, 2 Parchment
+    float        lookColorAmount = 1.0f;
+    float        lookWarmth = 0.0f;
+    float        lookPaperTone = 0.0f;
+    float        lookOutline = 0.25f;
+    float        lookBrightness = 1.15f;
+    bool         lookRelief = true;
+    float        lookReliefStrength = 0.35f;
+
+private:
+    Settings() = default;
+    static std::filesystem::path GetIniPath();
+};
