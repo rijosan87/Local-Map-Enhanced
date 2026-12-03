@@ -225,10 +225,20 @@ namespace LocalMapLookShader {
         }
     }
 
+    const char* DetectedColorModName() {
+        static const char* name = []() -> const char* {
+            const bool upgrade = GetModuleHandleW(L"LocalMapUpgrade.dll") != nullptr;
+            const bool color = GetModuleHandleW(L"Luckycheech_LocalMap_Color.dll") != nullptr;
+            if (upgrade && color) return "Local Map Upgrade & Local Map Color";
+            if (upgrade) return "Local Map Upgrade";
+            if (color) return "Local Map Color";
+            return nullptr;
+        }();
+        return name;
+    }
+
     bool OtherColorModLoaded() {
-        static const bool loaded = GetModuleHandleW(L"LocalMapUpgrade.dll") != nullptr ||
-                                   GetModuleHandleW(L"Luckycheech_LocalMap_Color.dll") != nullptr;
-        return loaded;
+        return DetectedColorModName() != nullptr;
     }
 
     static void RememberVanilla(RE::BSGraphics::PixelShader* a_record) {

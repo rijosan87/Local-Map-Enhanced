@@ -27,3 +27,7 @@ dist/
 # Temporary
 tmp/
 pdb-archive/
+
+# Agent / local notes
+memory/
+claude.md

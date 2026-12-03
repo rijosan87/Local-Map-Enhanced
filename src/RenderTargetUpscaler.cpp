@@ -13,7 +13,8 @@ namespace {
     std::uint32_t g_mainHeight = 0;
 
     bool HDLocalMapLoaded() {
-        return GetModuleHandleW(L"HDLocalMap.dll") != nullptr;
+        static const bool loaded = GetModuleHandleW(L"HDLocalMap.dll") != nullptr;
+        return loaded;
     }
 
     struct CreateMain {
@@ -61,6 +62,10 @@ namespace {
 }
 
 namespace RenderTargetUpscaler {
+    bool OtherUpscalerLoaded() {
+        return HDLocalMapLoaded();
+    }
+
     void Install() {
         if (!Settings::GetSingleton()->lookHDImage) {
             SKSE::log::info("RenderTargetUpscaler: HDImage off, local map targets stay at game size");
