@@ -108,3 +108,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse) {
     logger::info("LocalMapEnhanced loaded");
     return true;
 }
+
+extern "C" __declspec(dllexport) void LME_SetRadarSnapshot(bool a_radar) {
+    LocalMapLookShader::SetRadarSnapshot(a_radar);
+}

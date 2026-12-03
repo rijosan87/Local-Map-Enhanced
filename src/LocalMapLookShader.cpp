@@ -1,3 +1,7 @@
+// STATUS: Color and 3D depth-relief pixel shader for Skyrim's ISLocalMap pass.
+//   g_radarSnapshot (via SetRadarSnapshot / exported LME_SetRadarSnapshot): optional flag set by
+//   Custom Map Markers around Mini Radar snapshots so radar keeps the color look without 3D shading,
+//   while Inspect and the Map menu local map render with 3D shading. No dependency on CMM.
 #include "LocalMapLookShader.h"
 #include "Settings.h"
 
@@ -347,13 +351,14 @@ namespace LocalMapLookShader {
             bool                _shadows = false;
         };
         GpuPassTimer g_passTimer;
+        bool         g_radarSnapshot = false;
 
         template <class Pass>
         void RunTimedPass(RE::BSGraphics::Renderer* a_renderer, ID3D11DeviceContext* a_context, bool a_relief, Pass&& a_pass) {
             const bool timed = LookLog() && a_renderer && a_context;
             if (timed)
                 g_passTimer.Start(reinterpret_cast<ID3D11Device*>(a_renderer->GetRuntimeData().forwarder), a_context,
-                    a_relief, a_relief);
+                    a_relief, a_relief && !g_radarSnapshot);
             a_pass();
             if (timed)
                 g_passTimer.Stop(a_context);
@@ -436,7 +441,7 @@ namespace LocalMapLookShader {
                     RunTimedPass(renderer, context, false, [&] { func(a_manager, a_effect, a_source, a_target, a_param); });
                     return;
                 }
-                frame.shadowsOn = 1.0f;
+                frame.shadowsOn = g_radarSnapshot ? 0.0f : 1.0f;
 
                 if (!g_reliefSeen || LookLog())
                     LogRelief(depth, frame);
@@ -462,6 +467,10 @@ namespace LocalMapLookShader {
             }
             static inline REL::Relocation<void(void*, std::uint32_t, std::uint32_t, std::uint32_t, void*)> func;
         };
+    }
+
+    void SetRadarSnapshot(bool a_radar) {
+        g_radarSnapshot = a_radar;
     }
 
     void InstallDepthRelief() {
