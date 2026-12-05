@@ -15,10 +15,9 @@ namespace LocalMapLayout {
         constexpr std::uintptr_t kLocalMapCameraOffset = 0x302A0;
         constexpr std::uintptr_t kModeByteOffset = 0x303FC;
         constexpr std::uintptr_t kRectOffset = 0x30;  // left, top, right, bottom floats
-        constexpr int kFrameArtDepth = -16384 + 3;
         constexpr const char* kBackdropName = "LME_Backdrop";
-        // Sits above the frame art so it also covers frames that cannot be hidden.
-        constexpr double kBackdropDepth = -16384.0 + 4;
+        // Replaces the frame art, some UIs draw it as a shape that cannot be hidden.
+        constexpr double kBackdropDepth = -16384.0 + 3;
         constexpr double kBackdropColor = 0x0A0A0A;
         constexpr double kBackdropAlpha = 100.0;
 
@@ -97,23 +96,6 @@ namespace LocalMapLayout {
             a_found += "backdrop ";
         }
 
-        // Avoid getInstanceAtDepth, it crashes when the frame is a plain shape.
-        void HideFrameArt(RE::GFxValue& a_clip, std::string& a_found) {
-            RE::GFxValue frame;
-            a_clip.VisitMembers([&](const char*, const RE::GFxValue& a_member) {
-                if (frame.IsDisplayObject() || !a_member.IsDisplayObject()) return;
-                RE::GFxValue depth;
-                RE::GFxValue child = a_member;
-                if (child.Invoke("getDepth", &depth, nullptr, 0) && depth.IsNumber() &&
-                    static_cast<int>(depth.GetNumber()) == kFrameArtDepth) {
-                    frame = child;
-                }
-            });
-            if (!frame.IsDisplayObject()) return;
-            frame.SetMember("_visible", RE::GFxValue(false));
-            a_found += "frame ";
-        }
-
         void ApplyFullScreen() {
             if (!LayoutEnabled()) return;
             auto menu = OpenMapMenu();
@@ -160,8 +142,6 @@ namespace LocalMapLayout {
                 SetIfPresent(icons, "MapHeight", newH, found);
                 SetIfPresent(icons, "_mapHeight", newH, found);
             }
-
-            HideFrameArt(clip, found);
 
             for (const char* child : { "LocationTextClip", "ClearedText" }) {
                 RE::GFxValue c;
