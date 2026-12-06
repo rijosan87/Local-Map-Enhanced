@@ -27,3 +27,7 @@ git submodule update --init --recursive
 cmake --preset release
 cmake --build build/release
 ```
+
+## License
+
+GPL-3.0-or-later, see `COPYING`. Third-party notes are in `licenses/README.md`.
