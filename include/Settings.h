@@ -14,6 +14,7 @@ public:
     bool         debugLogging = false;
     bool         localMapFullScreen = true;
     bool         lookHDImage = true;
+    bool         localMapSmoothing = true;
     bool         lookColor = true;
     std::int32_t lookFilter = 0;  // 0 Color, 1 Natural, 2 Parchment
     float        lookColorAmount = 1.0f;

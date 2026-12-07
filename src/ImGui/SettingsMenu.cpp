@@ -96,6 +96,7 @@ namespace SettingsMenu {
             ImGuiMCP::BeginDisabled(otherUpscaler);
             ImGuiMCP::Checkbox("HD Render Targets (restart required)", &settings->lookHDImage);
             ImGuiMCP::EndDisabled();
+            ImGuiMCP::Checkbox("Edge Smoothing", &settings->localMapSmoothing);
             ImGuiMCP::Unindent();
 
             ImGuiMCP::Spacing();

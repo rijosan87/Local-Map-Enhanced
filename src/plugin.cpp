@@ -6,6 +6,7 @@
 #include "LocalMapLayout.h"
 #include "LocalMapLookShader.h"
 #include "LocalMapRefreshHook.h"
+#include "LocalMapSmoothing.h"
 #include "RenderTargetUpscaler.h"
 #include "Settings.h"
 #include "SettingsMenu.h"
@@ -102,6 +103,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse) {
     LocalMapLayout::Install();
     RenderTargetUpscaler::Install();
     LocalMapLookShader::InstallDepthRelief();
+    LocalMapSmoothing::Install();
     InputHook::Install();
     ImGuiRenderer::Install();
 
