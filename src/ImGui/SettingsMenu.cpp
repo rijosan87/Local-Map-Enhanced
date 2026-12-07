@@ -1,5 +1,6 @@
 #include "SettingsMenu.h"
 #include "LocalMapLookShader.h"
+#include "LocalizationManager.h"
 #include "RenderTargetUpscaler.h"
 #include "Settings.h"
 
@@ -16,6 +17,7 @@
 namespace SettingsMenu {
     namespace {
         bool g_registered = false;
+        std::string g_menuItemLabel;
         constexpr auto kBannerPath = "Data/Interface/LocalMapEnhanced/Banner.png";
         constexpr float kBannerAspect = 5.0f;
 
@@ -87,61 +89,64 @@ namespace SettingsMenu {
 
             DrawBanner();
 
-            DrawSectionHeader("Layout & Resolution");
+            DrawSectionHeader(LocalizationManager::Get("Settings.LayoutSection").c_str());
             ImGuiMCP::Indent();
-            ImGuiMCP::Checkbox("Full Screen Local Map", &settings->localMapFullScreen);
+            ImGuiMCP::Checkbox(LocalizationManager::Get("Settings.FullScreen").c_str(), &settings->localMapFullScreen);
             if (otherUpscaler) {
-                DrawNoticeBanner("HD Local Map detected: HD Render Targets is off.");
+                DrawNoticeBanner(LocalizationManager::Get("Settings.HDLocalMapDetected").c_str());
             }
             ImGuiMCP::BeginDisabled(otherUpscaler);
-            ImGuiMCP::Checkbox("HD Render Targets (restart required)", &settings->lookHDImage);
+            ImGuiMCP::Checkbox(LocalizationManager::Get("Settings.HDRenderTargets").c_str(), &settings->lookHDImage);
             ImGuiMCP::EndDisabled();
-            ImGuiMCP::Checkbox("Edge Smoothing", &settings->localMapSmoothing);
+            ImGuiMCP::Checkbox(LocalizationManager::Get("Settings.EdgeSmoothing").c_str(), &settings->localMapSmoothing);
             ImGuiMCP::Unindent();
 
             ImGuiMCP::Spacing();
-            DrawSectionHeader("Color Shader");
+            DrawSectionHeader(LocalizationManager::Get("Settings.ColorSection").c_str());
             ImGuiMCP::Indent();
             if (otherColorMod) {
-                const std::string banner = std::string(otherColorModName) + " detected: Color Shader is off.";
+                const std::string banner = LocalizationManager::Format("Settings.ColorModDetected", otherColorModName);
                 DrawNoticeBanner(banner.c_str());
             }
 
             ImGuiMCP::BeginDisabled(otherColorMod);
-            ImGuiMCP::Checkbox("Color Shader", &settings->lookColor);
+            ImGuiMCP::Checkbox(LocalizationManager::Get("Settings.ColorShader").c_str(), &settings->lookColor);
             ImGuiMCP::EndDisabled();
 
             const bool shaderDisabled = otherColorMod || !settings->lookColor;
             ImGuiMCP::BeginDisabled(shaderDisabled);
             {
-                const char* filterItems[] = { "Color", "Natural", "Parchment" };
+                const std::string color = LocalizationManager::Get("Filters.Color");
+                const std::string natural = LocalizationManager::Get("Filters.Natural");
+                const std::string parchment = LocalizationManager::Get("Filters.Parchment");
+                const char* filterItems[] = { color.c_str(), natural.c_str(), parchment.c_str() };
                 int filter = settings->lookFilter;
-                if (ImGuiMCP::Combo("Filter Preset", &filter, filterItems, 3)) {
+                if (ImGuiMCP::Combo(LocalizationManager::Get("Settings.FilterPreset").c_str(), &filter, filterItems, 3)) {
                     settings->ApplyLookFilter(filter);
                 }
             }
-            ImGuiMCP::SliderFloat("Color Amount", &settings->lookColorAmount, 0.0f, 2.0f, "%.2f");
-            ImGuiMCP::SliderFloat("Warmth", &settings->lookWarmth, -1.0f, 1.0f, "%.2f");
-            ImGuiMCP::SliderFloat("Paper Tone", &settings->lookPaperTone, 0.0f, 1.0f, "%.2f");
-            ImGuiMCP::SliderFloat("Outline", &settings->lookOutline, 0.0f, 1.0f, "%.2f");
-            ImGuiMCP::SliderFloat("Brightness", &settings->lookBrightness, 0.5f, 2.0f, "%.2f");
-            ImGuiMCP::Checkbox("3D Shading", &settings->lookRelief);
+            ImGuiMCP::SliderFloat(LocalizationManager::Get("Settings.ColorAmount").c_str(), &settings->lookColorAmount, 0.0f, 2.0f, "%.2f");
+            ImGuiMCP::SliderFloat(LocalizationManager::Get("Settings.Warmth").c_str(), &settings->lookWarmth, -1.0f, 1.0f, "%.2f");
+            ImGuiMCP::SliderFloat(LocalizationManager::Get("Settings.PaperTone").c_str(), &settings->lookPaperTone, 0.0f, 1.0f, "%.2f");
+            ImGuiMCP::SliderFloat(LocalizationManager::Get("Settings.Outline").c_str(), &settings->lookOutline, 0.0f, 1.0f, "%.2f");
+            ImGuiMCP::SliderFloat(LocalizationManager::Get("Settings.Brightness").c_str(), &settings->lookBrightness, 0.5f, 2.0f, "%.2f");
+            ImGuiMCP::Checkbox(LocalizationManager::Get("Settings.Relief").c_str(), &settings->lookRelief);
             ImGuiMCP::EndDisabled();
 
             const bool reliefDisabled = shaderDisabled || !settings->lookRelief;
             ImGuiMCP::BeginDisabled(reliefDisabled);
-            ImGuiMCP::SliderFloat("3D Shading Strength", &settings->lookReliefStrength, 0.0f, 1.0f, "%.2f");
+            ImGuiMCP::SliderFloat(LocalizationManager::Get("Settings.ReliefStrength").c_str(), &settings->lookReliefStrength, 0.0f, 1.0f, "%.2f");
             ImGuiMCP::EndDisabled();
             ImGuiMCP::Unindent();
 
             ImGuiMCP::Spacing();
-            DrawSectionHeader("General");
+            DrawSectionHeader(LocalizationManager::Get("Settings.GeneralSection").c_str());
             ImGuiMCP::Indent();
-            ImGuiMCP::Checkbox("Debug Logging", &settings->debugLogging);
+            ImGuiMCP::Checkbox(LocalizationManager::Get("Settings.DebugLogging").c_str(), &settings->debugLogging);
             ImGuiMCP::Unindent();
 
             ImGuiMCP::Spacing();
-            if (ImGuiMCP::Button("Save Settings", ImGuiMCP::ImVec2(-1.0f, 0.0f))) {
+            if (ImGuiMCP::Button(LocalizationManager::Get("Settings.Save").c_str(), ImGuiMCP::ImVec2(-1.0f, 0.0f))) {
                 settings->Save();
             }
         }
@@ -155,8 +160,9 @@ namespace SettingsMenu {
         if (!module || !GetProcAddress(module, "AddSectionItem")) {
             return;
         }
+        g_menuItemLabel = LocalizationManager::Get("Settings.MenuItem");
         SKSEMenuFramework::SetSection("Local Map Enhanced");
-        SKSEMenuFramework::AddSectionItem("Settings", &RenderSettings);
+        SKSEMenuFramework::AddSectionItem(g_menuItemLabel.c_str(), &RenderSettings);
         g_registered = true;
         logger::info("SettingsMenu: registered with SKSE Menu Framework");
     }

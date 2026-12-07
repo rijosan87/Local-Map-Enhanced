@@ -42,6 +42,7 @@ add_commonlibsse_plugin(${PROJECT_NAME} MINIMUM_SKSE_VERSION 0.0.0 SOURCES
     src/LocalMapLayout.cpp
     src/LocalMapRefreshHook.cpp
     src/LocalMapSmoothing.cpp
+    src/LocalizationManager.cpp
     src/InputHook.cpp
     src/ImGui/Renderer.cpp
     src/ImGui/SettingsMenu.cpp

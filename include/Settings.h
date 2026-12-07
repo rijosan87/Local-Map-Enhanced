@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <filesystem>
+#include <string>
 
 class Settings {
 public:
@@ -12,6 +13,7 @@ public:
     void ApplyLookFilter(std::int32_t a_filter);
 
     bool         debugLogging = false;
+    std::string  language = "LocalMapEnhanced_en";
     bool         localMapFullScreen = true;
     bool         lookHDImage = true;
     bool         localMapSmoothing = true;

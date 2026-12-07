@@ -27,6 +27,7 @@ void Settings::Load() {
     }
 
     debugLogging = ini.GetLongValue("General", "DebugLogging", debugLogging ? 1L : 0L) != 0;
+    language = ini.GetValue("Localization", "Language", language.c_str());
 
     localMapFullScreen = ini.GetLongValue("LocalMap", "FullScreen", localMapFullScreen ? 1L : 0L) != 0;
     lookHDImage = ini.GetLongValue("LocalMap", "HDImage", lookHDImage ? 1L : 0L) != 0;
@@ -63,6 +64,7 @@ void Settings::Save() {
     }
 
     ini.SetLongValue("General", "DebugLogging", debugLogging ? 1L : 0L);
+    ini.SetValue("Localization", "Language", language.c_str());
 
     ini.SetLongValue("LocalMap", "FullScreen", localMapFullScreen ? 1L : 0L);
     ini.SetLongValue("LocalMap", "HDImage", lookHDImage ? 1L : 0L);

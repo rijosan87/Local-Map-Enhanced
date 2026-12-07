@@ -3,6 +3,7 @@
 #include "BuildInfo.h"
 #include "ImGui/Renderer.h"
 #include "InputHook.h"
+#include "LocalizationManager.h"
 #include "LocalMapLayout.h"
 #include "LocalMapLookShader.h"
 #include "LocalMapRefreshHook.h"
@@ -91,6 +92,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse) {
                  version, BuildInfo::kGitHash, linkTime, REL::Module::get().version().string("."));
 
     Settings::GetSingleton()->Load();
+    LocalizationManager::GetSingleton()->LoadLanguage(Settings::GetSingleton()->language);
 
     SKSE::AllocTrampoline(256);
 
