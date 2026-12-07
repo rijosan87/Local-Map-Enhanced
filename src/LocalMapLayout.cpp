@@ -226,7 +226,7 @@ namespace LocalMapLayout {
             const float y = (g_keys.up ? 1.0f : 0.0f) - (g_keys.down ? 1.0f : 0.0f);
             if (x == 0.0f && y == 0.0f) return;
             auto* camera = LocalCamera(a_menu);
-            const float step = kPanInputPerSecond * a_dt;
+            const float step = kPanInputPerSecond * Settings::GetSingleton()->keyPanSpeed * a_dt;
             camera->translationInput.x += x * step;
             camera->translationInput.y += y * step;
         }
@@ -241,7 +241,8 @@ namespace LocalMapLayout {
 
         void HookedEdgeScroll(RE::MapMenu* a_menu, float a_seconds) {
             const bool slow = a_menu == g_appliedTo && FullScreenActive();
-            reinterpret_cast<EdgeScrollFn>(g_edgeTrampoline)(a_menu, slow ? a_seconds * kEdgeScrollScale : a_seconds);
+            const float scale = kEdgeScrollScale * Settings::GetSingleton()->edgePanSpeed;
+            reinterpret_cast<EdgeScrollFn>(g_edgeTrampoline)(a_menu, slow ? a_seconds * scale : a_seconds);
         }
     }
 

@@ -32,6 +32,8 @@ void Settings::Load() {
     localMapFullScreen = ini.GetLongValue("LocalMap", "FullScreen", localMapFullScreen ? 1L : 0L) != 0;
     lookHDImage = ini.GetLongValue("LocalMap", "HDImage", lookHDImage ? 1L : 0L) != 0;
     localMapSmoothing = ini.GetLongValue("LocalMap", "Smoothing", localMapSmoothing ? 1L : 0L) != 0;
+    edgePanSpeed = std::clamp(static_cast<float>(ini.GetDoubleValue("LocalMap", "EdgePanSpeed", edgePanSpeed)), 0.1f, 2.0f);
+    keyPanSpeed = std::clamp(static_cast<float>(ini.GetDoubleValue("LocalMap", "KeyPanSpeed", keyPanSpeed)), 0.1f, 2.0f);
     lookColor = ini.GetLongValue("LocalMap", "ColorShader", lookColor ? 1L : 0L) != 0;
     lookFilter = std::clamp(static_cast<std::int32_t>(ini.GetLongValue("LocalMap", "Filter", lookFilter)), 0, 2);
 
@@ -69,6 +71,8 @@ void Settings::Save() {
     ini.SetLongValue("LocalMap", "FullScreen", localMapFullScreen ? 1L : 0L);
     ini.SetLongValue("LocalMap", "HDImage", lookHDImage ? 1L : 0L);
     ini.SetLongValue("LocalMap", "Smoothing", localMapSmoothing ? 1L : 0L);
+    ini.SetDoubleValue("LocalMap", "EdgePanSpeed", edgePanSpeed);
+    ini.SetDoubleValue("LocalMap", "KeyPanSpeed", keyPanSpeed);
     ini.SetLongValue("LocalMap", "ColorShader", lookColor ? 1L : 0L);
     ini.SetLongValue("LocalMap", "Filter", lookFilter);
     ini.SetDoubleValue("LocalMap", "ColorAmount", lookColorAmount);

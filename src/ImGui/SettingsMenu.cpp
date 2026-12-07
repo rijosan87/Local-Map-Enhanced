@@ -102,6 +102,15 @@ namespace SettingsMenu {
             ImGuiMCP::Unindent();
 
             ImGuiMCP::Spacing();
+            DrawSectionHeader(LocalizationManager::Get("Settings.PanningSection").c_str());
+            ImGuiMCP::Indent();
+            ImGuiMCP::BeginDisabled(!settings->localMapFullScreen);
+            ImGuiMCP::SliderFloat(LocalizationManager::Get("Settings.EdgePanSpeed").c_str(), &settings->edgePanSpeed, 0.1f, 2.0f, "%.2fx");
+            ImGuiMCP::SliderFloat(LocalizationManager::Get("Settings.KeyPanSpeed").c_str(), &settings->keyPanSpeed, 0.1f, 2.0f, "%.2fx");
+            ImGuiMCP::EndDisabled();
+            ImGuiMCP::Unindent();
+
+            ImGuiMCP::Spacing();
             DrawSectionHeader(LocalizationManager::Get("Settings.ColorSection").c_str());
             ImGuiMCP::Indent();
             if (otherColorMod) {
